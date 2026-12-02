@@ -182,10 +182,10 @@ is published (`IMAGE=… ./tests.sh` to test an image you already have).
 
 `.github/workflows/ci.yml` calls the shared reusable workflow in
 [vdementev/docker-workflows](https://github.com/vdementev/docker-workflows).
-A PR builds `linux/amd64` + `linux/arm64`, runs `tests.sh` and a Trivy
+A PR builds `linux/amd64`, runs `tests.sh` and a Trivy
 gate (fails on fixable CRITICAL/HIGH) without publishing; merging to
-`main` publishes to Docker Hub as `dementev/nginx:latest` plus the version
-tags derived from the built image, with SBOM, max-mode provenance and Cosign
+`main` publishes the `linux/amd64` + `linux/arm64` manifest to Docker Hub as
+`dementev/nginx:latest` plus the version tags derived from the built image, with SBOM, max-mode provenance and Cosign
 keyless signing. A weekly cron rebuilds
 to pick up base-image and package updates — which is also what keeps the
 floating `alpine:latest` honest, since that rebuild runs the same tests
@@ -229,7 +229,8 @@ Verify what you pulled:
 ```sh
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'github.com/vdementev/' \
+  --certificate-identity-regexp '^https://github\.com/vdementev/docker-workflows/\.github/workflows/build-image\.yml@' \
+  --certificate-github-workflow-repository vdementev/nginx-docker \
   dementev/nginx:latest
 ```
 
