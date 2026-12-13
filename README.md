@@ -16,7 +16,7 @@ for `linux/amd64` and `linux/arm64`.
 | Tag | Contents |
 |---|---|
 | `latest` | The newest build. |
-| `1.30.8` | The exact nginx version inside the image. |
+| `1.30.9` | The exact nginx version inside the image. |
 | `1.30` | The newest patch of that nginx minor. |
 
 Version tags are read out of the image *after* it is built and tested, so a tag
@@ -25,7 +25,7 @@ can never claim a version the image does not run. Lifecycle and pinning:
 
 ## What's in the image
 
-- **Alpine stable** (`alpine:latest`, currently 3.24) + **nginx 1.30.x**
+- **Alpine stable** (`alpine:latest`, currently 3.25) + **nginx 1.30.x**
   (apk-installed, follows Alpine's nginx track).
 - **brotli** static module (`nginx-mod-http-brotli`).
 - **zstd** static module (`nginx-mod-http-zstd`).
@@ -194,7 +194,7 @@ and scan.
 ## Versioning
 
 The apk package is deliberately unpinned. Alpine's branch index only ever
-carries the newest `-rN`, so a pinned `nginx=1.30.8-r0` would break the weekly
+carries the newest `-rN`, so a pinned `nginx=1.30.9-r0` would break the weekly
 rebuild the moment Alpine publishes `-r1`. What you get instead is a version tag
 derived from the built image and a weekly rebuild that has to pass `tests.sh`
 and the Trivy gate before it can replace anything.
@@ -203,8 +203,8 @@ To pin a specific nginx build rather than a specific image, do it downstream
 where you control the rebuild cadence:
 
 ```dockerfile
-FROM alpine:3.24
-RUN apk add nginx=1.30.8-r1 nginx-mod-http-brotli nginx-mod-http-zstd
+FROM alpine:3.25
+RUN apk add nginx=1.30.9-r0 nginx-mod-http-brotli nginx-mod-http-zstd
 ```
 
 To pin this image, pin its digest — every digest is Cosign-signed and carries an
