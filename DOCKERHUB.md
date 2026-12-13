@@ -12,7 +12,7 @@ by the proxy in front; this image just serves files fast and cheap.
 | Tag | Contents |
 |---|---|
 | `latest` | The newest build — every merge to `main`, plus a weekly rebuild for package updates. |
-| `1.30.8` | The exact nginx version inside the image. |
+| `1.30.9` | The exact nginx version inside the image. |
 | `1.30` | The newest patch of that nginx minor. |
 
 Version tags are read out of the image *after* it is built and tested, so a tag
@@ -42,7 +42,7 @@ The default vhost already does:
 
 ## What's inside
 
-- **Alpine stable** (`alpine:latest`, currently 3.24) + **nginx 1.30.x**
+- **Alpine stable** (`alpine:latest`, currently 3.25) + **nginx 1.30.x**
   (apk-installed, tracks Alpine's package).
 - **brotli static** (`nginx-mod-http-brotli`) — serves `.br` siblings.
 - **zstd static** (`nginx-mod-http-zstd`) — serves `.zst` siblings.
