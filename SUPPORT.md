@@ -1,11 +1,20 @@
 # Support and lifecycle
 
+**This image is deprecated.** It is replaced by
+[`lotuswebagency/nginx`](https://hub.docker.com/r/lotuswebagency/nginx)
+([source](https://github.com/LotusWebAgency/docker-images-nginx)). The December
+2026 build is the last one. Every tag below stays pullable, but none of them
+gets another rebuild: no base-image patches, no package updates, no upstream
+releases. Move to `lotuswebagency/nginx`; it follows nginx mainline, so `1.30` becomes `1.31`. The
+[migration notes](https://github.com/LotusWebAgency/docker-images-nginx#migrating-from-dementevnginx)
+list what differs.
+
 ## Tags
 
 | Tag | Contents |
 |---|---|
-| `latest` | The newest build. Moves on every merge to `main` and on the weekly rebuild. |
-| `1.30.9` | The exact nginx version inside the image. Republished in place (new digest, same tag) while that version is current. |
+| `latest` | The newest build. Frozen at the December 2026 build. |
+| `1.30.9` | The exact nginx version inside the image. |
 | `1.30` | The newest patch release of that nginx minor. |
 
 Version tags are read out of the image after it is built and tested, so a tag
@@ -15,14 +24,7 @@ Architectures: `linux/amd64`, `linux/arm64`.
 
 ## What "supported" means
 
-A tag is supported while it is being rebuilt. `latest` and the current version
-tags are rebuilt weekly (Monday, ~03:25 UTC) so they pick up base-image and
-package security updates without anyone filing a bump. Older version tags stay
-pullable, but they are frozen: no rebuilds, no CVE fixes.
-
-There is no long-term-support tag here. nginx moves fast in Alpine, and the
-weekly rebuild is what keeps the image current; if you need a frozen artifact,
-freeze it yourself by digest.
+Nothing is supported here any more. The tags are kept pullable so existing deployments keep working, with the CVE and base-image state of the final build. Fixes, new upstream versions and support go to the successor.
 
 ## Pinning
 
@@ -38,21 +40,10 @@ this form and will open a pull request when the digest changes.
 
 ## Patch cadence
 
-| Trigger | What happens |
-|---|---|
-| Merge to `main` | Full build, tests, Trivy gate, publish, sign |
-| Weekly cron | Same pipeline, no source change — picks up upstream package updates |
-| Fixable CRITICAL/HIGH CVE | The build fails and nothing is published until it is fixed or explicitly accepted in `.trivyignore` |
-
-## Breaking changes
-
-Anything that changes the default served behaviour — the baked `nginx.conf`,
-the ports, the entrypoint contract — is called out in the pull request and in
-the release notes. Config changes land with a test in `tests.sh` covering the
-new behaviour.
+None. The December 2026 build is the last one, and the weekly rebuild is removed.
 
 ## Getting help
 
-Open an issue at
-[github.com/vdementev/nginx-docker/issues](https://github.com/vdementev/nginx-docker/issues).
-Security reports go through [SECURITY.md](SECURITY.md) instead.
+Support and issues go to the successor:
+[github.com/LotusWebAgency/docker-images-nginx/issues](https://github.com/LotusWebAgency/docker-images-nginx/issues).
+Security reports go through [SECURITY.md](SECURITY.md).
