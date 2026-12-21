@@ -1,5 +1,13 @@
 # nginx — static / SPA behind a reverse proxy
 
+> **Deprecated.** This image is replaced by
+> [`lotuswebagency/nginx`](https://hub.docker.com/r/lotuswebagency/nginx)
+> ([source](https://github.com/LotusWebAgency/docker-images-nginx)). The December
+> 2026 build is the last one: after it, no tag here gets another base-image,
+> package or upstream update, and existing tags stay pullable as they are.
+> `dementev/nginx:latest` becomes `lotuswebagency/nginx:latest`; the successor follows nginx mainline, so `1.30` and `1.30.9` become `1.31` and `1.31.11`.
+> Migration notes: [Migrating from `dementev/nginx`](https://github.com/LotusWebAgency/docker-images-nginx#migrating-from-dementevnginx).
+
 Tiny Alpine-based nginx image purpose-built for serving static sites
 and SPAs **behind a reverse proxy** (HAProxy / Traefik / Angie /
 nginx). TLS, HTTP/2, HTTP/3, and public-internet exposure are handled
@@ -11,7 +19,7 @@ by the proxy in front; this image just serves files fast and cheap.
 
 | Tag | Contents |
 |---|---|
-| `latest` | The newest build — every merge to `main`, plus a weekly rebuild for package updates. |
+| `latest` | The newest build: the final one, December 2026. |
 | `1.30.9` | The exact nginx version inside the image. |
 | `1.30` | The newest patch of that nginx minor. |
 
@@ -138,18 +146,20 @@ patch cadence.
 
 ## Related images
 
-One family, built by the same pipeline, meant to run together — a proxy in
-front, an app runtime, a database, and a way into it.
+The Lotus Web Agency image family on Docker Hub:
 
 | Image | What it does |
 |---|---|
-| [`dementev/angie`](https://hub.docker.com/r/dementev/angie) — [source](https://github.com/vdementev/angie-docker) | Public-facing reverse proxy and TLS terminator — Angie, the nginx fork, with brotli, zstd and cache-purge |
-| **[`dementev/nginx`](https://hub.docker.com/r/dementev/nginx)** — this image | Static sites and SPAs behind that proxy — brotli/zstd siblings, Prometheus stub_status |
-| [`lotuswebagency/php`](https://hub.docker.com/r/lotuswebagency/php) — [source](https://github.com/LotusWebAgency/php) | PHP 7.0 → 8.5 compiled from source on Wolfi, hardened and signed — successor to the deprecated `dementev/php-fpm-with-ext` |
-| [`lotuswebagency/nginx-nodejs`](https://hub.docker.com/r/lotuswebagency/nginx-nodejs) — [source](https://github.com/LotusWebAgency/nginx-nodejs) | Rootless Node.js runtime behind Nginx, with sanitized logs and optional Loki delivery |
-| [`lotuswebagency/mysql-percona`](https://hub.docker.com/r/lotuswebagency/mysql-percona) — [source](https://github.com/LotusWebAgency/mysql-percona) | Percona Server for MySQL 8.4 and 9.7 LTS with XtraBackup, compiled from source with PGO and hardened — the from-source successor to `dementev/mysql-percona` |
-| [`dementev/mysql-percona`](https://hub.docker.com/r/dementev/mysql-percona) — [source](https://github.com/vdementev/mysql-percona-docker) | Percona Server for MySQL 8.4 LTS, XtraBackup built in, no root inside |
-| [`dementev/adminer`](https://hub.docker.com/r/dementev/adminer) — [source](https://github.com/vdementev/adminer-docker) | Adminer 6 with every driver it supports, for reaching any of the above |
+| [`lotuswebagency/php`](https://hub.docker.com/r/lotuswebagency/php) — [source](https://github.com/LotusWebAgency/docker-images-php) | PHP 7.0 to 8.5 compiled from source on Wolfi, hardened and signed |
+| [`lotuswebagency/mysql-percona`](https://hub.docker.com/r/lotuswebagency/mysql-percona) — [source](https://github.com/LotusWebAgency/docker-images-mysql-percona) | Percona Server for MySQL 8.4 and 9.7 LTS with XtraBackup, compiled from source with PGO and hardened |
+| [`lotuswebagency/nginx-nodejs`](https://hub.docker.com/r/lotuswebagency/nginx-nodejs) — [source](https://github.com/LotusWebAgency/docker-images-nginx-nodejs) | Rootless Node.js runtime behind Nginx, with sanitized logs and optional Loki delivery |
+| [`lotuswebagency/angie`](https://hub.docker.com/r/lotuswebagency/angie) — [source](https://github.com/LotusWebAgency/docker-images-angie) | Public-facing reverse proxy and TLS terminator: Angie, the nginx fork, with brotli, zstd and cache-purge |
+| [`lotuswebagency/nginx`](https://hub.docker.com/r/lotuswebagency/nginx) — [source](https://github.com/LotusWebAgency/docker-images-nginx) | nginx mainline for static sites and SPAs behind that proxy |
+| [`lotuswebagency/adminer`](https://hub.docker.com/r/lotuswebagency/adminer) — [source](https://github.com/LotusWebAgency/docker-images-adminer) | Adminer 6 with ten database drivers and native dumps and restores, for reaching the databases above |
+| [`lotuswebagency/deploy`](https://hub.docker.com/r/lotuswebagency/deploy) — [source](https://github.com/LotusWebAgency/docker-images-deploy) | Docker CLI, buildx, compose, ssh, rsync and friends for CI and deploy jobs, with an sshd sidecar mode |
+| [`lotuswebagency/postgres`](https://hub.docker.com/r/lotuswebagency/postgres) — [source](https://github.com/LotusWebAgency/docker-images-postgres) | Percona Server for PostgreSQL 19 compiled from source on Wolfi, with pgvector, pg_cron and pg_tde, a drop-in for the official image |
+
+Built by [Lotus Web Agency](https://lotuswebagency.com) and [Vasilii Dementev](https://vasiliidementev.com).
 
 ## Maintainer
 
